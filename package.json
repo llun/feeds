@@ -73,8 +73,9 @@
     "brace-expansion": "^5.0.12",
     "glob": "^14.0.6",
     "js-yaml": "^5.5.0",
+    "node-gyp": "patch:node-gyp@npm%3A13.0.2#./patches/node-gyp-tar-8.patch",
     "sharp": "^0.35.5",
-    "tar": "^7.5.24"
+    "tar": "^8.1.2"
   },
   "packageManager": "yarn@4.18.1"
 }
