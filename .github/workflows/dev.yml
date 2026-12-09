@@ -14,6 +14,26 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Use Node.js 26
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 26
+          # Take the newest 26.x, not the runner image's cached one, so a Node security release reaches CI the day it ships.
+          check-latest: true
+      - name: Test
+        run: |
+          corepack enable
+          yarn install
+          yarn playwright install --with-deps chromium
+          yarn test
+
+  # GitHub runs JavaScript actions on Node 24 only (action.yml `using: node24`; the runner has no node26 yet),
+  # so the action's users still run this code on 24.
+  test-node24:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - name: Use Node.js 24
         uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
@@ -29,7 +49,7 @@ jobs:
 
   sample:
     runs-on: ubuntu-latest
-    needs: [test]
+    needs: [test, test-node24]
     if: github.ref == 'refs/heads/main'
     name: Sample
     permissions:

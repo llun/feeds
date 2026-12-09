@@ -1,7 +1,9 @@
 {
   "target": 12288,
   "files": {
-    "AGENTS.md": 13273
+    "AGENTS.md": 13231
   },
-  "routes": ["AGENTS.md"]
+  "routes": [
+    "AGENTS.md"
+  ]
 }
