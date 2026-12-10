@@ -4,7 +4,7 @@
 
 ## Project Layout
 
-- `action.yml` / `action.mjs`: action metadata (Node 24) and the entry wrapper. When `GITHUB_ACTION` is `llunfeeds` or `__llun_feeds`, it installs corepack, dependencies and Playwright Chromium, then runs `index.ts`. `.nvmrc` pins Node 24.
+- `action.yml` / `action.mjs`: action metadata (Node 24: GitHub has no `node26`) and the entry wrapper. When `GITHUB_ACTION` is `llunfeeds` or `__llun_feeds`, it installs corepack, dependencies and Playwright Chromium, then runs `index.ts`. `.nvmrc` pins Node 26.
 - `index.ts`: pipeline: `setup`, handle OPML issues, create feed database and files, `buildSite`, `publish`.
 - `action/`: action logic: `repository.ts` (git setup, site build, publish), `issue.ts` (OPML-update issues), `feeds/` (fetching, RSS/Atom parsing, sanitizing, media, Hacker News, database/file storage).
 - `app/`: Next.js App Router pages (`page.tsx`, `opml/`, layout, global CSS).
@@ -14,7 +14,7 @@
 
 ## Build, Test, and Development Commands
 
-Yarn 4 (`packageManager` in `package.json`; run `corepack enable` first), Node 24.
+Yarn 4 (`packageManager` in `package.json`; run `corepack enable` first), Node 26.
 
 - `yarn install`: install dependencies.
 - `yarn playwright install --with-deps chromium`: run once before `yarn test`; tests need Playwright Chromium (`action/feeds/browser.ts`), as in `dev.yml`.
@@ -32,8 +32,8 @@ TypeScript with ES modules. Follow `.prettierrc.yml`. Add or update an AVA test 
 
 ## CI
 
-- `dev.yml` runs on every push: checkout, Node 24, `corepack enable`, `yarn install`, `yarn playwright install --with-deps chromium`, `yarn test`. On `main` a sample job then runs the published `llun/feeds@main` action (`storageType: files`), not the checked-out commit.
-- `.gitlab-ci.yml` runs on pushes only, in a `node:24` image. The `test` job runs `corepack enable`, `yarn install`, `yarn test`; on `main` a `sample` job then runs `node --import tsx scripts/gitlab-sample.ts`.
+- `dev.yml` runs the tests on every push, in `test` (Node 26) and `test-node24`. On `main` a sample job then runs the published `llun/feeds@main` action (`storageType: files`), not the checked-out commit.
+- `.gitlab-ci.yml` runs on pushes only, in a `node:26` image. The `test` job runs `corepack enable`, `yarn install`, `yarn test`; on `main` a `sample` job then runs `node --import tsx scripts/gitlab-sample.ts`.
 - `automerge.yml` enables auto-merge for Dependabot PRs.
 - `opml-update.yml` runs the action for issues or PRs titled `Update OPML file...`.
 
