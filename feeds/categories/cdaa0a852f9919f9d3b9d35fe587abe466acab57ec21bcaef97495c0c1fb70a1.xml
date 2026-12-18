@@ -2,7 +2,7 @@
 <feed xmlns="http://www.w3.org/2005/Atom">
   <id>urn:uuid:27c6052a-aa3f-58ab-8b15-30663a1b1f0a</id>
   <title>Category1 — Feeds</title>
-  <updated>2025-12-16T19:03:12.000Z</updated>
+  <updated>2026-12-12T22:00:00.000Z</updated>
   <author>
     <name>Feeds</name>
   </author>
@@ -11,6 +11,48 @@
   <link rel="alternate" type="text/html" href="https://llun.github.io/feeds/"/>
   <subtitle>Distinct stored items belonging to Category1</subtitle>
   <icon>https://llun.github.io/feeds/favicon.ico</icon>
+  <entry>
+    <id>urn:uuid:85f45e24-309d-5b65-86c8-51b1569ea406</id>
+    <title>2026</title>
+    <updated>2026-12-12T22:00:00.000Z</updated>
+    <author>
+      <name>Maythee Anegboonlap</name>
+    </author>
+    <published>2026-12-12T22:00:00.000Z</published>
+    <link rel="alternate" href="https://www.llun.me/posts/2026-12-12-2026"/>
+    <category term="Category1"/>
+    <content type="html">&lt;p&gt;เหมือนทุกปีที่เขียนส่งท้ายปี ปีนี้เขียนเร็วขึ้นหน่อยเพราะไม่งั้นคงไม่ได้เขียน ถ้าเทียบปีนี้กับปีที่แล้วที่คิดว่าเร็วและยุ่งแล้ว ปีนี้เร็วและยุ่งกว่ามากแม้จะมี Agent มาช่วยก็ตาม แต่อยู่รอดมาถึงสิ้นปีได้โดยไม่กระทบมากแม้จะโดนตัดจำนวนวันหยุดไป (เปลี่ยนเป็นเงินแทน) ก็ดีใจเล็กน้อย แต่ปีหน้าถ้ายังแย่เหมือนปีนี้อยู่ก็เตรียมปรับอะไรหลายอย่างไว้พอสมควร&lt;/p&gt;
+&lt;h2&gt;งานที่เปลี่ยนไป &lt;a href="https://www.llun.me/posts/2026-12-12-2026#%E0%B8%87%E0%B8%B2%E0%B8%99%E0%B8%97%E0%B8%B5%E0%B9%88%E0%B9%80%E0%B8%9B%E0%B8%A5%E0%B8%B5%E0%B9%88%E0%B8%A2%E0%B8%99%E0%B9%84%E0%B8%9B" target="_blank"&gt;#&lt;/a&gt;&lt;/h2&gt;
+&lt;p&gt;ปีนี้งานที่ทำเปลี่ยนไปมาก แต่ก่อนบอกว่าเป็นคนเขียนโค้ดก็คงไม่ผิดนักแต่ปีนี้เรียกว่าแทบไม่ได้แตะ code เลยยกเว้นว่าถ้าจะบอกว่า prompt คือ code ทุกงานที่แก้โปรแกรมกลายเป็นว่าสั่ง Codex/Claude ทำให้ซะส่วนมาก จากปีที่แล้วส่วนใหญ่จะให้ Github Copilot เป็นผู้ช่วยตรวจ code หรือเขียนหาข้อมูลให้เล็กน้อย ปีนี้คือทำแทบทุกอย่างตั้งแต่ เขียน ตรวจงานเบื้องต้น จนแทบจะถึง deploy&lt;/p&gt;
+&lt;p&gt;งานส่วนตัวตอนนี้แทบจะเหลือแต่คุยกับทีมต่างๆ แล้วพยายามโน้มน้าวให้เห็นด้วยกับ idea ตัวเองมากกว่า ซึ่งมันยากไปอีกแบบ เพราะแทนที่จะตบตีกับ machine กลายเป็นงานส่วนใหญ่ตบตีกับคนแทน จริงๆ แต่ก่อนก็ตบตีกับคน แต่เพราะความเร็วในการทำแต่ละอย่างมันไม่เร็วมาก เลยไม่รู้สึกเยอะเท่าปีนี้&lt;/p&gt;
+&lt;p&gt;อีกอย่างที่ปีนี้เปลี่ยนเร็วมาก ต้นปี กลางปี ปลายปี ต่างกันแต่ต้องตามจนเหนื่อยคือ Agent ปีที่แล้วถึงต้นปีนี้บริษัทยังใช้ Github Copilot อยู่ ส่วนตัวสมัคร ChatGPT เพราะตอนนั้น Codex ยังเก่งที่สุด พอมากลางปีกลายเป็นว่า บริษัทย้ายออกจาก Copilot มาใช้ ChatGPT หมดเพราะ cost ถูกกว่าเยอะ&lt;/p&gt;
+&lt;p&gt;ส่วนลองเล่นส่วนตัวเทียบดูแล้วกลายเป็นว่า Claude เก่งมากกลางปีก็ย้ายมา Claude หมด แล้วมี Open weight บางส่วนอย่าง Qwen/Deepseek พอเริ่มปลายปีทุกอย่างเริ่มเร่ง Google ส่วน Gemini 3.8 กับ Gemini 4 เข้ามาแล้วเริ่มทำงานได้ดี ก็ย้ายไป Google ต่อแล้วทุกเจ้าเริ่มแข่งลดราคา ตอนนี้ส่วนตัวปีหน้าก็คงจะเหลือสมัครแค่ Google เพราะทุกอย่างรวบมาให้ใช้ใน package โหดมากเทียบกับเจ้าอื่น + Mistral สำหรับ open weight เพราะคุ้มสุดแล้ว&lt;/p&gt;
+&lt;figure&gt;&lt;img src="https://llun.github.io/feeds/media/bd9a3d8d8dc55774475fc903b27f092b9d83fe96d2d37027c7878636d9822b58.webp" alt="" loading="eager" srcset="https://llun.github.io/feeds/media/20a4c9b9200c577229bea9b5622bba88a2740a140635d6b2a685e0848fef638b.webp 640w, https://llun.github.io/feeds/media/d5d541ec4f85c60bc171290689d80d35cc2abc407e4033055845995253b92d5c.webp 1280w, https://llun.github.io/feeds/media/bd9a3d8d8dc55774475fc903b27f092b9d83fe96d2d37027c7878636d9822b58.webp 2000w" width="2000" height="1125" /&gt;&lt;/figure&gt;
+&lt;p&gt;ภาพด้านบนให้ Gemini หาข้อมูลกับ generate ให้ว่าสามปีที่ผ่านมา แต่ละเจ้าออก model ถี่ขนาดไหน จากเลขบนหัวด้านบน สองปีก่อนหน้าจำนวน model ที่ออก เทียบกับปีนี้เรียกว่ากระโดดขึ้นมาเยอะมาก (และเก่งขึ้นเยอะมากถ้าดูจาก &lt;a href="https://artificialanalysis.ai/" target="_blank"&gt;Artificial Analysis&lt;/a&gt;) อย่างนึงที่หวังว่าปีหน้าจะดีขึ้นคือความเร็วกับจำนวน ส่วนตัวตามการเปลี่ยนแปลงพวกนี้ปีนี้เรียกว่าเหนื่อยมาก จะไม่ตามก็ไม่ได้ ตอนนี้คิดถึง Apple cadence ที่ออก WWDC ปีละครั้ง (ที่แค่นั้นคนทำ iOS ก็บ่นแล้ว แต่ปีนี้ต้องขอบคุณ Apple ที่ยังทำให้มีงานอยู่)&lt;/p&gt;
+&lt;h2&gt;ปัญหาเกี่ยวกับ security &lt;a href="https://www.llun.me/posts/2026-12-12-2026#%E0%B8%9B%E0%B8%B1%E0%B8%8D%E0%B8%AB%E0%B8%B2%E0%B9%80%E0%B8%81%E0%B8%B5%E0%B9%88%E0%B8%A2%E0%B8%A7%E0%B8%81%E0%B8%B1%E0%B8%9A-security" target="_blank"&gt;#&lt;/a&gt;&lt;/h2&gt;
+&lt;p&gt;ยังบ่นเกี่ยวกับเรื่องงานอยู่ เพราะปีนี้ Agent ทำให้งานเยอะมาก (แต่บริษัทจ้างคนน้อยลง) โดยเฉพาะช่วงปลายปีที่ Agent เก่งจนทุกอย่างโดน Agent ทดสอบเรื่องความปลอดภัยหมด&lt;/p&gt;
+&lt;p&gt;แต่ก่อนทุกปีบริษัทจะมีจัดทดสอบเรื่อง Security จากบริษัทภายนอกที่ปีนี้ก็ยังมีอยู่ ปกติก็จะโดนลองโจมตีแบบต่างๆ จากนั้นก็เอารายงานมาดูและแก้ปิดปัญหาพวกนั้น แต่ปีนี้งานเรื่องความปลอดภัยใหญ่ๆ มันไม่จบแค่นั้นแล้ว สองสามเดือนหลังนี่คือโหดที่สุดเท่าที่เคยทำงานมาแทบจะต้องอัพเดททุกอย่างทุกอาทิตย์ แล้วถ้าตามข่าวเกี่ยวกับเรื่องความปลอดภัยต่างๆ ความรุนแรงที่กระทบก็น่ากลัวขึ้นอย่างปัญหาตู้เย็นถูกตั้งอุณหภูมิจนของสดเสียในฝรั่งเศส&lt;/p&gt;
+&lt;figure&gt;&lt;img src="https://llun.github.io/feeds/media/be04110befcf4b3ba9e1886cbfd918846fcfadcd943d5dc63f0bd2663951943b.webp" alt="" loading="lazy" srcset="https://llun.github.io/feeds/media/54b1383c27992a2d28c47ed366a270ea53d4a25fc65b42a931ca773d3bd69c6e.webp 640w, https://llun.github.io/feeds/media/1aab578ef6788929c64e0e6f15bb7572c6b40129608dd68582b7c39498e2afe0.webp 1280w, https://llun.github.io/feeds/media/be04110befcf4b3ba9e1886cbfd918846fcfadcd943d5dc63f0bd2663951943b.webp 2000w" width="2000" height="1125" /&gt;&lt;/figure&gt;
+&lt;p&gt;กราฟด้านบนเช่นเดียวกับกราฟก่อนหน้า Gemini ช่วยหาข้อมูลแล้วทำกราฟให้เช่นเดิม เนื่องจาก stack ตัวเองและบริษัทใช้ NodeJS/Ruby เลยกราฟสองอย่างนี้เป็นหลัก (อย่าถามว่าย้ายไป Rust มั้ยเพราะไม่ย้าย) ปีนี้เรียกว่าเกินเท่าตัวของปี 2024&lt;/p&gt;
+&lt;figure&gt;&lt;img src="https://llun.github.io/feeds/media/8c3b80db857c3a03872d26ebb16a1982af10c49901530dbbb27d017e75187642.webp" alt="" loading="lazy" srcset="https://llun.github.io/feeds/media/ca1affaa67bab1bc5b5ad222cef36a679a0ee4474acb701c1455db3312e80586.webp 640w, https://llun.github.io/feeds/media/6601942a56770d94c0bc233c4cd3008aa0f67e49263fdf84ad8690fa82212946.webp 1280w, https://llun.github.io/feeds/media/8c3b80db857c3a03872d26ebb16a1982af10c49901530dbbb27d017e75187642.webp 2000w" width="2000" height="1125" /&gt;&lt;/figure&gt;
+&lt;p&gt;แล้วลองให้หาต่อว่าถ้านับเหตุการณ์ที่เป็นข่าวแล้วรู้อย่างข้อมูลรั่วหรือปัญหาเรื่องตู้เย็นมีจำนวนเท่าไหร่ สามเดือนหลังปลายปีนี้อย่างโหด สองอย่างหลังรวมกันเรียกว่าถ้า Agent ยังโหดอย่างนี้อยู่และโหดขึ้นเรื่อยๆ ปีหน้าคิดว่างานเยอะกว่านี้แน่ (ซึ่งก็ไม่รู้ว่าดี หรือไม่ดี เพราะคงไม่ตกงานไปอีกซักพัก)&lt;/p&gt;
+&lt;h2&gt;เตรียมตัวสอบภาษา &lt;a href="https://www.llun.me/posts/2026-12-12-2026#%E0%B9%80%E0%B8%95%E0%B8%A3%E0%B8%B5%E0%B8%A2%E0%B8%A1%E0%B8%95%E0%B8%B1%E0%B8%A7%E0%B8%AA%E0%B8%AD%E0%B8%9A%E0%B8%A0%E0%B8%B2%E0%B8%A9%E0%B8%B2" target="_blank"&gt;#&lt;/a&gt;&lt;/h2&gt;
+&lt;p&gt;ปีหน้าจะอยู่เนเธอร์แลนด์มาครบห้าปีหละ สองอย่างที่ตามมาคือขอ PR (หรือจะสละสัญชาติแล้วขอเป็นพลเมือง) ได้และ สิทธิ์ลดภาษี 30% จะหมดลง แต่จะขอ PR อย่างนึงที่ต้องทำคือสอบภาษาที่สองปีหลังเนื่องจากยุ่งปัญหาส่วนตัวพอสมควรเลยไม่ได้ทำอะไรเรื่องนี้ แต่ปีหน้าคิดว่าถ้าเหตุการณ์รอบโลกยังเป็นอย่างนี้อยู่ สอบภาษาแล้วเอา PR ไว้ดีกว่า ตอนนี้ก็สมัครลงเรียนไว้เรียบร้อย เพราะลอง Duolingo มาสี่ปี แม้จะทำให้คุยสั่งอาหารและฟังคำอธิบายเวลาเข้าพิพิธภัณฑ์ได้บ้างแต่ก็ยังคุยกับใครไม่ค่อยรู้เรื่องอยู่ดี ลองทำ&lt;a href="https://www.inburgeren.nl/examen-doen/oefenen.jsp" target="_blank"&gt;แบบฝึกหัดที่ DUO&lt;/a&gt; เตรียมไว้ให้ส่วนตัวมั่นใจ KNM นี่คงมีปัญหาน้อยสุด แต่ที่ยากสุดคงเป็นเขียนกับพูด&lt;/p&gt;
+&lt;p&gt;อย่างนึงที่ Duolingo อัพเดทแล้วชอบคือตอนนี้มีแบบฝึกหัดให้ลองพูดแล้ว Duolingo เหมือนจะใช้ AI ทำให้เหมือนคุยกับคน แล้วบอกมาให้เปลี่ยนตรงไหนที่คิดว่าทำให้พูดดีขึ้นนิดนึง แต่เพราะความขี้เกียจส่วนตัวเล่น Duolingo หลังกลับมาบ้านทำงานหรือก่อนไปทำงาน ก็รู้สึกไม่ได้คุยบ่อยขนาดนั้นอยู่ดี ถ้า feature ไหนที่ต้องจ่าย premium แล้วคุ้มสุดก็คงยกให้ feature คุยกับ AI นี่แหละ&lt;/p&gt;
+&lt;h2&gt;ปีหน้า &lt;a href="https://www.llun.me/posts/2026-12-12-2026#%E0%B8%9B%E0%B8%B5%E0%B8%AB%E0%B8%99%E0%B9%89%E0%B8%B2" target="_blank"&gt;#&lt;/a&gt;&lt;/h2&gt;
+&lt;p&gt;คงไม่เขียนหวังอะไรมากมาย เพราะรู้สึกว่าไม่กี่ปีข้างหน้านี่โหดร้ายแน่นอน ขอแค่ได้ PR ไว้ก็พอใจแล้ว จะขอสัญชาติเลยมั้ยตอนนี้ไม่ค่อยอยากคิดแต่ถ้าปีหน้าไม่ขอ ก็คงต้องเตรียมสอบภาษามากกว่า A2 เพราะคิดว่ากฏขอสัญชาติที่นี่คงทำให้ขอยากขึ้นแน่นอน และต้องพูดภาษาที่นี่ได้ระดับคล่อง&lt;/p&gt;
+&lt;p&gt;อย่างนึงที่ส่วนตัวยังไม่แน่ใจหลังจากอยู่มาสี่ปีกว่าแล้วคือจะอยู่ที่นี่ไปนานแค่ไหน เพราะฤดูหนาวที่นี่สามปีหลังโหดร้ายมาก และคิดอยากกลับไทยแทบจะทุกหน้าหนาว แถมค่าใช้จ่ายที่นี่หลายครั้งเห็นแล้วก็รู้สึกเหนื่อยกับการหาเงินเหลือเกิน ทำ PR ก็คงมีเวลาให้คิดเพิ่มไปอีกซักพักแต่ก็หวังให้ผ่านตรงนั้นไปก่อนหละนะ&lt;/p&gt;
+&lt;h2&gt;อ้างอิง &lt;a href="https://www.llun.me/posts/2026-12-12-2026#%E0%B8%AD%E0%B9%89%E0%B8%B2%E0%B8%87%E0%B8%AD%E0%B8%B4%E0%B8%87" target="_blank"&gt;#&lt;/a&gt;&lt;/h2&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;a href="https://share.gemini.google/WzXqsHu0nKSf" target="_blank"&gt;Gemini Conversation&lt;/a&gt;&lt;/li&gt;
+&lt;/ul&gt;
+</content>
+    <source>
+      <title>@llun story</title>
+      <link rel="self" href="https://www.llun.me/feeds/main"/>
+      <link rel="alternate" href="https://www.llun.me/"/>
+    </source>
+  </entry>
   <entry>
     <id>urn:uuid:2ea98ebb-0bed-5a50-aad5-ab655f955946</id>
     <title>2025, Joining 40 Club</title>
@@ -295,46 +337,6 @@
 &lt;p&gt;ยังทำอยู่อย่างช้าๆ เพราะปีนี้โดนหลายอย่างดึงความสนใจไปเยอะ ทั้งเรื่องงาน และเที่ยว ตอนแรกคิดว่าจะทำให้ support oauth ปีนี้เพราะจะได้ทำ API ให้ใช้กับ client mastodon ได้แต่ก็ไม่ได้ทำจนถึงปลายปี ไปทำให้ upload assets เข้า Object storage แทนก่อน เพราะ Apple เริ่ม block ไม่ให้ assets โหลดผ่าน CDN ได้แล้ว + feature เล็กๆ น้อยๆ ให้ตัวเองใช้เองสะดวกขึ้น และย้ายจาก NextJS Pages router ไป App Router ด้วย ปีหน้าก็หวังว่าจะมีเวลามาทำมากกว่าเดิมและ support Mastodon client เสียที&lt;/p&gt;
 &lt;h2&gt;2024 &lt;a href="https://www.llun.me/posts/2023-12-31-2023#2024" target="_blank"&gt;#&lt;/a&gt;&lt;/h2&gt;
 &lt;p&gt;ปีหน้าหวังว่าจะชิวกว่าเดิม หลังๆรู้สึกว่าตัวเองเหนื่อยตลอดเวลา อาจจะเที่ยวน้อยลง แล้วก็หวังว่าจะป่วยน้อยกว่าปีนี้ ส่วนงานก็หวังว่าจะชิวกว่าเดิม แต่ก็ไม่ค่อยสนุกกับทีมที่อยู่เท่าไหร่เทียบกับปีที่แล้ว หวังแค่ว่าปีนี้ทีมจะดีขึ้น และเหนื่อยน้อยลง&lt;/p&gt;
-</content>
-    <source>
-      <title>@llun story</title>
-      <link rel="self" href="https://www.llun.me/feeds/main"/>
-      <link rel="alternate" href="https://www.llun.me/"/>
-    </source>
-  </entry>
-  <entry>
-    <id>urn:uuid:ac375ee2-93d7-55ef-a5f3-35a55eff4c32</id>
-    <title>Cloud services for my personal projects in 2023</title>
-    <updated>2023-10-27T14:28:38.000Z</updated>
-    <author>
-      <name>Maythee Anegboonlap</name>
-    </author>
-    <published>2023-10-27T14:28:38.000Z</published>
-    <link rel="alternate" href="https://www.llun.me/posts/dev/2023-10-27-cloud-services-in-2023"/>
-    <category term="Category1"/>
-    <content type="html">&lt;p&gt;Cloud services I use for my projects are getting more in number recently with distributed tracing and Redis that just added to my list. I start to forget what are the services I am using now.&lt;/p&gt;
-&lt;p&gt;Most of the services I use are mostly Serverless, basically no fixed cost monthly and only pay for what you use e.g. by storage size, compute time or bandwidth. Only exception is Vercel which at some point I probably need to pay for team plan but at that point I might move out from Vercel too because it's quite steep jump from 0 to $20 a month. If it's $5 I probably pay it right now but still, there are so many options for function as a service too with less limitations compared to Vercel too.&lt;/p&gt;
-&lt;h2&gt;Services &lt;a href="https://www.llun.me/posts/dev/2023-10-27-cloud-services-in-2023#services" target="_blank"&gt;#&lt;/a&gt;&lt;/h2&gt;
-&lt;ul&gt;
-&lt;li&gt;&lt;strong&gt;Function as a service, &lt;a href="https://vercel.com/" target="_blank"&gt;Vercel&lt;/a&gt;&lt;/strong&gt;, I don't use any container right now because of the fixed cost, cheapest from AWS Fargate spot prices is ~$3 per month, or other services will probably around $2.5 per month. With FAAS is usually lower than that depending on how many requests come to the service. With Vercel hobby plan, currently it's $0 per month.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;Redis, &lt;a href="https://upstash.com/" target="_blank"&gt;Upstash&lt;/a&gt;&lt;/strong&gt;, This is for server requests cache at the moment that &lt;a href="https://github.com/sindresorhus/got/blob/main/documentation/cache.md" target="_blank"&gt;Got&lt;/a&gt; allow to use. It's quite useful for ActivityPub network that help reduce number of requests to the server which many times is unreliable. Upstash also have a queue service that can request to api, which I want to try too.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;Grafana, &lt;a href="https://grafana.com/" target="_blank"&gt;Grafana Cloud&lt;/a&gt;&lt;/strong&gt;, They have the most generous cloud services for Logs and Distributed tracing collector. Dashboard is a bit hard to use and the location of the services are always in US (except you upgrade to Pro.) Currently I use it for trace with OpenTelemetry but other services also quite good except it's not integrated with Vercel yet.
-&lt;br /&gt;
-&lt;br /&gt;
-Other similar services I explored are, \
-&lt;ul&gt;
-&lt;li&gt;logz.io, the price is similar but for tracing it needs collector\&lt;/li&gt;
-&lt;li&gt;baselime.io, the calculation is different they use events/month compared to size of data like in Grafana, so it's more expensive but dashboard is better than Grafana and it doesn't need collector for tracing\&lt;/li&gt;
-&lt;li&gt;axiom.co, they have integration with Vercel and I used it for sometime. Logs exploring and dashboard is quite useful and they have tracing recently. Might revisit again.\&lt;/li&gt;
-&lt;li&gt;&lt;a href="https://cloud.google.com/trace" target="_blank"&gt;GCP Cloud Trace&lt;/a&gt;, this is probably major cloud service that I looked at because I use Firebase as database and price is pay as you use.&lt;/li&gt;
-&lt;/ul&gt;
-&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;Email, &lt;a href="https://resend.com/" target="_blank"&gt;Resend&lt;/a&gt;&lt;/strong&gt;, I was plan to use AWS SES before. It's the cheapest option for email service except it needs to get approved by AWS too and making sure that email that send out is not going to get mark as spam (for email reputation.) Which for small, personal project. It's too much, so I ended up with resend which underneath is also SES service (They also have backup with other email senders.)&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;Database, &lt;a href="https://firebase.google.com/" target="_blank"&gt;Firebase&lt;/a&gt;&lt;/strong&gt;, Good and cheap database for a moment. Latency is not great, but it 's probably because the function is running outside GCP.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;CDN, &lt;a href="https://aws.amazon.com/cloudfront/" target="_blank"&gt;Cloudfront&lt;/a&gt;&lt;/strong&gt;, This is probably not a cheapest option but because it shares with my blog and I already have cloud formation to automate it, so it will be as it is for now. Also with current traffic, the cost is not so bad too.&lt;/li&gt;
-&lt;/ul&gt;
-&lt;h2&gt;Total costs &lt;a href="https://www.llun.me/posts/dev/2023-10-27-cloud-services-in-2023#total-costs" target="_blank"&gt;#&lt;/a&gt;&lt;/h2&gt;
-&lt;p&gt;Total cost per month for ActivityPub service I run is below $1 currently, because most of the services are free (except the Cloudfront which is shared. So I don't use add that cost for now but it's also quite low and some optimisation that cut the traffic out of Vercel) and I still happy with it. For hobby project, using pay as you use is always cheaper but with more traffic this might not be the case and need a different calculation. Hopefully, it still in manageable level later.&lt;/p&gt;
 </content>
     <source>
       <title>@llun story</title>
