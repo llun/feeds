@@ -3047,7 +3047,7 @@ __metadata:
     sqlite3: "npm:^6.0.1"
     tailwindcss: "npm:^4.3.5"
     tsx: "npm:^4.23.15"
-    tw-animate-css: "npm:^1.4.0"
+    tw-animate-css: "npm:^1.5.0"
     typescript: "npm:^7.0.2"
     xml2js: "npm:^0.6.2"
   languageName: unknown
@@ -5466,10 +5466,10 @@ __metadata:
   languageName: node
   linkType: hard
 
-"tw-animate-css@npm:^1.4.0":
-  version: 1.4.0
-  resolution: "tw-animate-css@npm:1.4.0"
-  checksum: 10c0/6cfbc19ccc73883ec80ef1f9147f43e736cb01ee99c8172968b37eb81b720523d30e38b1a96aef92db3c586d864204db5510b51744ddacbbf0ad8e3c7fb56ec7
+"tw-animate-css@npm:^1.5.0":
+  version: 1.5.0
+  resolution: "tw-animate-css@npm:1.5.0"
+  checksum: 10c0/27803c835730182d8827d232c8b139af28aa8bcdcfb03c1ac7417ae38e84512568735714979d2da7c5a0ae963d1ccb60688df1f7c81a4b6588131e824a07b98d
   languageName: node
   linkType: hard
 
