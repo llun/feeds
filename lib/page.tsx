@@ -13,6 +13,7 @@ import { usePathname } from 'next/navigation'
 
 import { ItemList } from './components/ItemList'
 import { ItemContent } from './components/ItemContent'
+import { slidePaneIn } from './components/entrance'
 import { CategoryList } from '../lib/components/CategoryList'
 import { BackBand } from '../lib/components/BackButton'
 import { OpmlView } from '../lib/components/OpmlView'
@@ -35,6 +36,7 @@ import {
   findSiteTitle,
   getHydrationView,
   getInitialPageState,
+  getPaneDirection,
   isArticlePaneHidden,
   LocationState,
   shouldMountOpml,
@@ -103,6 +105,15 @@ export const Page: FC<PageProps> = ({ version, buildTime, initialPath }) => {
   )
   const [refreshState, setRefreshState] = useState<RefreshState>(null)
   const [loadFailed, setLoadFailed] = useState(false)
+  // The first load shows its skeletons at once; later ones wait a moment
+  const [warm, setWarm] = useState(false)
+  // The last move was the browser's back or forward, not the reader's own
+  const [browserMoved, setBrowserMoved] = useState(false)
+  const mainRef = useRef<HTMLElement>(null)
+  // The pane the reader last asked for, which slides in if it is a new one
+  const askedPaneRef = useRef<PageState | null>(null)
+  // The article picked in a burst of key presses, which appears at once
+  const [quickEntryKey, setQuickEntryKey] = useState<string | null>(null)
   // Bumped by "Try again" to run the loads again
   const [attempt, setAttempt] = useState(0)
   const lastDataVersionRef = useRef(dataVersion)
@@ -116,6 +127,14 @@ export const Page: FC<PageProps> = ({ version, buildTime, initialPath }) => {
     pathname: currentPath,
     location: initialLocation
   })
+
+  // For the reader's own moves, which a phone animates. What follows from the
+  // URL goes through setPageState and has no motion.
+  const openPane = (pane: PageState) => {
+    askedPaneRef.current = pane
+    setBrowserMoved(false)
+    setPageState(pane)
+  }
 
   const applyFeedSet = (feedSet: FeedSet) => {
     setTotalEntries(feedSet.totalEntries)
@@ -172,6 +191,10 @@ export const Page: FC<PageProps> = ({ version, buildTime, initialPath }) => {
     return () => clearTimeout(timer)
   }, [refresher, refreshState])
 
+  useEffect(() => {
+    if (status === 'loaded') setWarm(true)
+  }, [status])
+
   // Handle browser history updates when pathname changes
   useEffect(() => {
     const source = navSourceRef.current
@@ -197,6 +220,9 @@ export const Page: FC<PageProps> = ({ version, buildTime, initialPath }) => {
   useEffect(() => {
     const historyPopHandler = (event: PopStateEvent) => {
       navSourceRef.current = 'popstate'
+      askedPaneRef.current = null
+      setBrowserMoved(true)
+      setQuickEntryKey(null)
       dispatch(updatePath(window.location.pathname))
     }
     window.addEventListener('popstate', historyPopHandler)
@@ -327,17 +353,26 @@ export const Page: FC<PageProps> = ({ version, buildTime, initialPath }) => {
     loadFailed
   )
   const viewPageState = view.pageState
+  const lastPaneRef = useRef(viewPageState)
+  useLayoutEffect(() => {
+    const lastPane = lastPaneRef.current
+    lastPaneRef.current = viewPageState
+    const asked = askedPaneRef.current === viewPageState
+    askedPaneRef.current = null
+    if (!asked || lastPane === viewPageState || !mainRef.current) return
+    slidePaneIn(mainRef.current, getPaneDirection(lastPane, viewPageState))
+  }, [viewPageState])
   const isOpml = viewLocation?.type === 'opml'
   const isLoading = status === 'loading'
   const showOpml = shouldMountOpml(isOpml, isLoading)
 
   const showReader = () => {
     setListTitle('All Items')
-    setPageState('entries')
+    openPane('entries')
     dispatch(updatePath('/sites/all'))
   }
   const openOpml = () => {
-    setPageState('opml')
+    openPane('opml')
     dispatch(updatePath('/opml'))
   }
 
@@ -368,7 +403,13 @@ export const Page: FC<PageProps> = ({ version, buildTime, initialPath }) => {
         }}
         onDismiss={() => refresher.dismiss()}
       />
-      <main className="fk-main" id="main-content" tabIndex={-1}>
+      <main
+        ref={mainRef}
+        className="fk-main"
+        id="main-content"
+        tabIndex={-1}
+        data-entrance={!warm ? 'off' : browserMoved ? 'off-phone' : undefined}
+      >
         <div
           className={`fk-col fk-col-nav ${categoriesClassName(viewPageState)}`}
         >
@@ -385,14 +426,14 @@ export const Page: FC<PageProps> = ({ version, buildTime, initialPath }) => {
               // The reducer bails out on a same-path dispatch, so
               // locationController won't run; switch the mobile panel here so
               // re-selecting the current category still shows the list
-              setPageState('entries')
+              openPane('entries')
               dispatch(
                 updatePath(`/categories/${encodeURIComponent(category)}`)
               )
             }}
             selectSite={(siteKey: string, siteTitle: string) => {
               setListTitle(siteTitle)
-              setPageState('entries')
+              openPane('entries')
               dispatch(updatePath(`/sites/${encodeURIComponent(siteKey)}`))
             }}
             selectOpml={openOpml}
@@ -409,10 +450,7 @@ export const Page: FC<PageProps> = ({ version, buildTime, initialPath }) => {
               <OpmlView
                 initialOpml={initialOpml}
                 categories={categories}
-                onBack={() => {
-                  setPageState('categories')
-                  dispatch(updatePath('/sites/all'))
-                }}
+                onBack={showReader}
               />
             ) : (
               <ListShell
@@ -423,7 +461,7 @@ export const Page: FC<PageProps> = ({ version, buildTime, initialPath }) => {
                 failed={loadFailed}
                 onRetry={retryLoad}
                 onBack={() => {
-                  setPageState('categories')
+                  openPane('categories')
                   dispatch(updatePath('/sites/all'))
                 }}
               />
@@ -441,16 +479,19 @@ export const Page: FC<PageProps> = ({ version, buildTime, initialPath }) => {
                   basePath={state.pathname}
                   locationState={state.location}
                   dataVersion={dataVersion}
+                  coldStart={!warm}
                   recover={recover}
                   title={listTitle}
-                  selectBack={() => setPageState('categories')}
+                  selectBack={() => openPane('categories')}
                   selectSite={(site: string) => {
+                    openPane('entries')
                     dispatch(updatePath(`/sites/${encodeURIComponent(site)}`))
                   }}
                   selectEntry={(
                     parentType: string,
                     parentKey: string,
-                    entryKey: string
+                    entryKey: string,
+                    quick: boolean
                   ) => {
                     const targetPath = `/${
                       parentType === 'category' ? 'categories' : 'sites'
@@ -459,7 +500,10 @@ export const Page: FC<PageProps> = ({ version, buildTime, initialPath }) => {
                     )}`
                     // On a phone the article pane opens at once, showing the
                     // loading state until the entry arrives
-                    setPageState('article')
+                    openPane('article')
+                    if (entryKey !== viewEntryKey) {
+                      setQuickEntryKey(quick ? entryKey : null)
+                    }
                     dispatch(updatePath(targetPath))
                   }}
                 />
@@ -468,7 +512,7 @@ export const Page: FC<PageProps> = ({ version, buildTime, initialPath }) => {
                   title={listTitle}
                   failed={loadFailed}
                   onRetry={retryLoad}
-                  onBack={() => setPageState('categories')}
+                  onBack={() => openPane('categories')}
                 />
               )}
             </div>
@@ -485,9 +529,12 @@ export const Page: FC<PageProps> = ({ version, buildTime, initialPath }) => {
               } ${articleClassName(viewPageState)}`}
             >
               <ItemContent
+                entryKey={viewEntryKey}
                 content={articleContent}
                 problem={articleProblem}
                 loading={viewEntryKey !== null}
+                coldStart={!warm}
+                quick={viewEntryKey !== null && viewEntryKey === quickEntryKey}
                 backLabel={listTitle || undefined}
                 retry={
                   loadFailed
@@ -500,7 +547,7 @@ export const Page: FC<PageProps> = ({ version, buildTime, initialPath }) => {
                 selectBack={() => {
                   const location = state.location
                   if (location.type !== 'entry') return
-                  setPageState('entries')
+                  openPane('entries')
                   dispatch(updatePath(parentPath(location.parent)))
                 }}
               />
@@ -546,7 +593,7 @@ const ListShell: FC<{
       </div>
     ) : (
       <div className="fk-scroll">
-        <ListSkeleton label={message} />
+        <ListSkeleton label={message} immediate />
       </div>
     )}
   </section>

@@ -1,4 +1,4 @@
-import React, { CSSProperties } from 'react'
+import React, { CSSProperties, useState } from 'react'
 
 // Placeholder blocks shaped like the content that is loading: the kit's square
 // .sk blocks, with a shine band that stops under reduced motion.
@@ -9,6 +9,12 @@ export const Skeleton = ({
   className?: string
   style?: CSSProperties
 }) => <span aria-hidden="true" className={`sk ${className}`} style={style} />
+
+// A quick change never shows its skeleton: it waits, then fades in. It shows
+// at once on the first load, where there is nothing else to look at. Decided
+// on mount, so a skeleton on screen never starts over.
+const useLateClass = (immediate: boolean) =>
+  useState(immediate ? '' : 'fk-late')[0]
 
 const LoadingStatus = ({ label }: { label: string }) => (
   <span className="sr-only">{label}</span>
@@ -30,8 +36,11 @@ const LIST_ROWS: [string, string, string][] = [
 // the wider list fits most titles on a line), then the mono meta. Each bar
 // sits in the middle of the line it stands for, so a row is as tall as a
 // real one.
-export const ListSkeleton = ({ label = 'Loading items…' }) => (
-  <div role="status">
+export const ListSkeleton = ({
+  label = 'Loading items…',
+  immediate = false
+}) => (
+  <div role="status" className={useLateClass(immediate)}>
     <LoadingStatus label={label} />
     <ul aria-hidden="true">
       {LIST_ROWS.map(([first, second, meta], index) => (
@@ -54,8 +63,8 @@ export const ListSkeleton = ({ label = 'Loading items…' }) => (
 const ARTICLE_PARAGRAPH = ['100%', '96%', '98%', '70%']
 
 // Shaped like the article's title block (kicker, serif title, rule) and prose
-export const ArticleSkeleton = () => (
-  <div role="status" className="fk-scroll">
+export const ArticleSkeleton = ({ immediate = false }) => (
+  <div role="status" className={`fk-scroll ${useLateClass(immediate)}`}>
     <LoadingStatus label="Loading article…" />
     <div className="fk-article-body" aria-hidden="true">
       <div className="fk-article-col">

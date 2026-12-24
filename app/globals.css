@@ -86,6 +86,12 @@
   }
 }
 
+@keyframes fk-fade {
+  from {
+    opacity: 0;
+  }
+}
+
 @keyframes busy-band {
   to {
     transform: translateX(200%);
@@ -543,10 +549,30 @@
     padding-bottom: env(safe-area-inset-bottom);
   }
 
-  /* The current or selected row, in the nav and the list */
+  /* A skeleton only appears when loading takes a moment. What replaces it
+     eases in from lib/components/entrance.ts. */
+  .fk-late {
+    animation: fk-fade 120ms var(--ease-standard) 180ms backwards;
+  }
+
+  /* A phone's incoming pane starts to the side */
+  @media (max-width: 720px) {
+    .fk-main {
+      overflow-x: clip;
+      background: var(--surface);
+    }
+  }
+
+  /* The current or selected row, in the nav and the list. The highlight is
+     there at once, and fades on the row that was left. */
   .fk-current {
     background: var(--accent-soft);
     box-shadow: inset 2px 0 0 var(--accent);
+  }
+
+  /* Doubled to win over the rows' own transitions further down */
+  .fk-current.fk-current {
+    transition-duration: 0s;
   }
 
   /* ---- Sidebar: kit menu rows ---- */
@@ -570,7 +596,29 @@
     font-weight: 400;
     color: var(--text-primary);
     text-align: left;
-    transition: background-color 0.1s;
+    transition: background-color 150ms var(--ease-standard);
+  }
+
+  .fk-sites {
+    display: grid;
+    grid-template-rows: 0fr;
+    visibility: hidden;
+    opacity: 0;
+    transition:
+      grid-template-rows 160ms var(--ease-standard),
+      opacity 120ms var(--ease-standard),
+      visibility 160ms;
+  }
+
+  .fk-sites.is-open {
+    grid-template-rows: 1fr;
+    visibility: visible;
+    opacity: 1;
+  }
+
+  .fk-sites > ul {
+    min-height: 0;
+    overflow: hidden;
   }
 
   .fk-nav-row:not(.fk-current):hover {
@@ -663,7 +711,7 @@
     min-height: 64px;
     padding: 12px 16px;
     border-bottom: 1px solid var(--grid);
-    transition: background-color 0.1s;
+    transition: background-color 150ms var(--ease-standard);
   }
 
   .fk-row:not(.fk-current):hover {

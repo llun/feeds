@@ -8,10 +8,18 @@ import {
   getSelectedEntryKey
 } from '../utils'
 import { getStorage } from '../storage'
+import { loadNeighbours } from '../storage/content-cache'
 import type { RecoveryResult } from '../freshness'
 import { BackBand } from './BackButton'
 import { Button } from './Button'
 import { ListSkeleton } from './Skeleton'
+import { fadeIn } from './entrance'
+
+// A pick this soon after the last one is part of a burst (a held or quickly
+// tapped key), where an entrance on every article would only slow things down
+const BURST_MS = 150
+// How long an article stays open before the ones next to it load
+const REST_MS = 150
 
 interface ItemListProps {
   basePath: string
@@ -19,12 +27,15 @@ interface ItemListProps {
   locationState: LocationState
   // The build the data comes from; a new one reloads the list
   dataVersion?: string | null
+  // The page's first load, whose skeleton shows at once
+  coldStart?: boolean
   // Asked before a failed load is shown, in case the site was republished
   recover?: () => Promise<RecoveryResult>
   selectEntry?: (
     parentType: string,
     parentKey: string,
-    entryKey: string
+    entryKey: string,
+    quick: boolean
   ) => void
   selectSite?: (siteKey: string) => void
   selectBack?: () => void
@@ -35,6 +46,7 @@ export const ItemList = ({
   title,
   locationState,
   dataVersion,
+  coldStart,
   recover,
   selectSite,
   selectEntry,
@@ -44,8 +56,9 @@ export const ItemList = ({
     'loaded' | 'loading' | 'error' | 'unreachable'
   >('loading')
   const [attempt, setAttempt] = useState(0)
-  const [currentCategoryOrSite, setCurrentCategoryOrSite] = useState<string>(
-    () => getListKey(locationState)
+  // The list pageState and entries belong to
+  const [loadedListKey, setLoadedListKey] = useState<string>(() =>
+    getListKey(locationState)
   )
   const [entries, setEntries] = useState<SiteEntry[]>([])
   const [totalEntry, setTotalEntry] = useState<number>(0)
@@ -54,12 +67,12 @@ export const ItemList = ({
   )
   const [page, setPage] = useState<number>(0)
 
-  const itemsRef = useRef<HTMLUListElement>(null)
   const nextBatchEntry = useRef<HTMLLIElement>(null)
   // Bumped whenever the list changes, so a page request that started for an
   // earlier list can tell its answer is stale and drop it.
   const generation = useRef(0)
   const loadingMore = useRef(false)
+  const lastPickAt = useRef(-Infinity)
 
   let element: HTMLElement | null = null
 
@@ -140,7 +153,14 @@ export const ItemList = ({
     }
   }
 
-  const selectEntryHash = (entryKey: string, scrollIntoView?: boolean) => {
+  const selectEntryHash = (
+    entryKey: string,
+    scrollIntoView?: boolean,
+    held = false
+  ) => {
+    const now = performance.now()
+    const quick = held || now - lastPickAt.current < BURST_MS
+    lastPickAt.current = now
     setSelectedEntryHash(entryKey)
     if (scrollIntoView) {
       const dom = globalThis.document.querySelector(`#entry-${entryKey}`)
@@ -150,15 +170,14 @@ export const ItemList = ({
       })
     }
     if (!selectEntry) return
-    selectEntry(parentType, parentKey, entryKey)
+    selectEntry(parentType, parentKey, entryKey, quick)
   }
 
   // The list follows the URL's parent (category or site), including when an
   // entry URL from another list is reached through back/forward.
   const listKey = getListKey(locationState)
-  useEffect(() => {
-    setCurrentCategoryOrSite(listKey)
-  }, [listKey])
+  // Never the previous list under the new title, not even for a frame
+  const listState = loadedListKey === listKey ? pageState : 'loading'
 
   // The selected row follows the URL, so deep links and back/forward show
   // the open article's row as selected.
@@ -171,7 +190,7 @@ export const ItemList = ({
     let cancelled = false
     generation.current += 1
     loadingMore.current = false
-    // Never leave the previous list under the new title
+    setLoadedListKey(listKey)
     setPageState('loading')
     setEntries([])
     ;(async (element: HTMLElement) => {
@@ -198,7 +217,24 @@ export const ItemList = ({
       cancelled = true
       generation.current += 1
     }
-  }, [currentCategoryOrSite, element, dataVersion, attempt])
+  }, [listKey, element, dataVersion, attempt])
+
+  useEffect(() => {
+    if (!selectedEntryHash || pageState !== 'loaded') return
+    let cancelled = false
+    const timer = setTimeout(() => {
+      loadNeighbours(
+        getStorage(basePath),
+        entries,
+        selectedEntryHash,
+        () => !cancelled
+      )
+    }, REST_MS)
+    return () => {
+      cancelled = true
+      clearTimeout(timer)
+    }
+  }, [entries, selectedEntryHash, pageState])
 
   useEffect(() => {
     if (!nextBatchEntry?.current) return
@@ -234,7 +270,7 @@ export const ItemList = ({
             (entry) => entry.key === selectedEntryHash
           )
           if (index <= 0) return
-          selectEntryHash(entries[index - 1].key, true)
+          selectEntryHash(entries[index - 1].key, true, event.repeat)
           return
         }
         case 'ArrowDown':
@@ -249,7 +285,7 @@ export const ItemList = ({
             (entry) => entry.key === selectedEntryHash
           )
           if (index >= entries.length - 1) return
-          selectEntryHash(entries[index + 1].key, true)
+          selectEntryHash(entries[index + 1].key, true, event.repeat)
           return
         }
       }
@@ -283,7 +319,7 @@ export const ItemList = ({
       <BackBand onClickBack={selectBack} label="Categories" />
       <ListHead
         title={title}
-        count={pageState === 'loaded' ? totalEntry : null}
+        count={listState === 'loaded' ? totalEntry : null}
       />
 
       <div
@@ -292,9 +328,9 @@ export const ItemList = ({
           element = section
         }}
       >
-        {pageState === 'loading' ? (
-          <ListSkeleton />
-        ) : pageState === 'unreachable' ? (
+        {listState === 'loading' ? (
+          <ListSkeleton immediate={coldStart} />
+        ) : listState === 'unreachable' ? (
           <div className="fk-empty" role="status">
             <p>
               Couldn&apos;t load items. Check your connection and try again.
@@ -307,8 +343,8 @@ export const ItemList = ({
               Try again
             </Button>
           </div>
-        ) : pageState === 'loaded' && entries.length > 0 ? (
-          <ul ref={itemsRef} role="list">
+        ) : listState === 'loaded' && entries.length > 0 ? (
+          <ul ref={fadeIn} role="list">
             {entries.map((entry, index) => {
               const selected = entry.key === selectedEntryHash
               const time = entry.timestamp * 1000
@@ -367,7 +403,7 @@ export const ItemList = ({
         ) : (
           <div className="fk-empty" role="status">
             <p>
-              {pageState === 'error'
+              {listState === 'error'
                 ? errorMessage
                 : 'No items to display. Pick a category or site from the left.'}
             </p>
@@ -405,7 +441,7 @@ export const ListHead = ({
         </span>
       )}
       {count != null && (
-        <span className="fk-count">
+        <span className="fk-count" ref={fadeIn}>
           {count}
           <span className="sr-only"> items</span>
         </span>

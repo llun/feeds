@@ -125,7 +125,9 @@ export const CategoryList = ({
                   <FeedLink href={categoryFeedHref} name={category.title} />
                 )}
               </div>
-              {expanded && (
+              {/* Always here, so it can open and close smoothly; closed, it is
+                  hidden from the keyboard and screen readers too */}
+              <div className={`fk-sites ${expanded ? 'is-open' : ''}`}>
                 <ul role="list">
                   {category.sites.map((site) => {
                     const siteSelected = site.key === selection.siteKey
@@ -148,7 +150,7 @@ export const CategoryList = ({
                     )
                   })}
                 </ul>
-              )}
+              </div>
             </div>
           )
         })}

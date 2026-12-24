@@ -37,6 +37,20 @@ export const categoriesClassName = (pageState: PageState): string => {
   }
 }
 
+const PANE_DEPTH: Record<PageState, number> = {
+  categories: 0,
+  entries: 1,
+  opml: 2,
+  article: 2
+}
+
+// Which way a phone moves from one pane to another
+export const getPaneDirection = (
+  from: PageState,
+  to: PageState
+): 'forward' | 'back' =>
+  PANE_DEPTH[to] < PANE_DEPTH[from] ? 'back' : 'forward'
+
 export type LocationState =
   | {
       type: 'category'

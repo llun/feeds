@@ -1,3 +1,4 @@
+import { withContentCache } from './content-cache'
 import { FileStorage } from './file'
 import { SqliteStorage } from './sqlite'
 import { Storage } from './types'
@@ -11,10 +12,10 @@ let storageVersion: string | undefined
 export const createStorage = (basePath: string, version?: string | null) => {
   switch (process.env.NEXT_PUBLIC_STORAGE) {
     case 'sqlite':
-      return new SqliteStorage(basePath, version ?? undefined)
+      return withContentCache(new SqliteStorage(basePath, version ?? undefined))
     case 'files':
     default:
-      return new FileStorage(basePath, version ?? undefined)
+      return withContentCache(new FileStorage(basePath, version ?? undefined))
   }
 }
 
