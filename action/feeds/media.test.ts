@@ -334,36 +334,38 @@ test('#localizeSite names files from the content type when the url names a diffe
 
 test('#localizeSite aborts the request only when it refuses the response', async (t) => {
   const mediaDirectory = await createMediaDirectory(t, 'feeds-media-abort-')
-  const signals: AbortSignal[] = []
-  const responses: Response[] = []
+  const refusedUrl = 'https://example.com/refused.png'
+  const acceptedUrl = 'https://other.example.com/accepted.png'
+  // Keyed by url, because either download can reach its request first
+  const signals = new Map<string, AbortSignal>()
+  const responses = new Map<string, Response>()
   // An unread body holds its socket until the remote end drops it, so a
   // refusal has to abort rather than just walk away.
   const fetchStub = sinon.stub().callsFake(async (url: string, init: any) => {
-    signals.push(init.signal)
-    const response = url.endsWith('/refused.png')
-      ? new Response('<html>blocked</html>', {
-          status: 200,
-          headers: { 'content-type': 'text/html' }
-        })
-      : imageResponse()
-    responses.push(response)
+    signals.set(url, init.signal)
+    const response =
+      url === refusedUrl
+        ? new Response('<html>blocked</html>', {
+            status: 200,
+            headers: { 'content-type': 'text/html' }
+          })
+        : imageResponse()
+    responses.set(url, response)
     return response
   })
 
   const store = createMediaStore({ mediaDirectory, fetch: fetchStub as any })
   await store.localizeSite(
-    createSite(
-      '<img src="https://example.com/refused.png" /><img src="https://other.example.com/accepted.png" />'
-    )
+    createSite(`<img src="${refusedUrl}" /><img src="${acceptedUrl}" />`)
   )
 
-  t.is(signals.length, 2)
-  t.true(signals[0].aborted)
+  t.is(fetchStub.callCount, 2)
+  t.true(signals.get(refusedUrl)?.aborted)
   // The refusal has to happen before the body is read, or the abort is
   // saving a socket we already paid to drain.
-  t.false(responses[0].bodyUsed)
+  t.false(responses.get(refusedUrl)?.bodyUsed)
   // The accepted download is left alone.
-  t.false(signals[1].aborted)
+  t.false(signals.get(acceptedUrl)?.aborted)
 })
 
 test('#localizeSite names files from the content type when the url has no extension', async (t) => {
