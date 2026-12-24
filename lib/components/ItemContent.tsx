@@ -1,4 +1,4 @@
-import React, { useEffect } from 'react'
+import React from 'react'
 import { Content } from '../storage/types'
 import { ExternalLink } from 'lucide-react'
 import { BackButton } from './BackButton'
@@ -23,9 +23,14 @@ interface ReactParserNode {
 }
 
 interface ItemContentProps {
+  entryKey?: string | null
   content?: Content
   problem?: EntryProblem
   loading?: boolean
+  // The page's first load, whose skeleton shows at once
+  coldStart?: boolean
+  // Picked in a burst of key presses: the article appears without its entrance
+  quick?: boolean
   selectBack?: () => void
   retry?: () => void
   // The list the article was opened from, named in the phone's back band
@@ -53,23 +58,23 @@ const ActionStrip = ({
 )
 
 export const ItemContent = ({
+  entryKey,
   content,
   problem,
   loading,
+  coldStart,
+  quick,
   selectBack,
   retry,
   backLabel
 }: ItemContentProps) => {
   const basePath = process.env.NEXT_PUBLIC_BASE_PATH || ''
-  let element: HTMLElement | null = null
-  useEffect(() => {
-    if (!element) return
-    element.scrollTo(0, 0)
-  }, [content])
 
+  // Every state is the same <article> with the same strip, so the strip stays
+  // still while what is under it changes
   if (!content && problem) {
     return (
-      <div className="fk-pane">
+      <article className="fk-pane">
         <ActionStrip selectBack={selectBack} backLabel={backLabel} />
         <div className="fk-empty" role="status">
           {problem === 'unreachable' ? (
@@ -91,22 +96,22 @@ export const ItemContent = ({
             </>
           )}
         </div>
-      </div>
+      </article>
     )
   }
 
   if (!content && loading) {
     return (
-      <div className="fk-pane">
+      <article className="fk-pane">
         <ActionStrip selectBack={selectBack} backLabel={backLabel} />
-        <ArticleSkeleton />
-      </div>
+        <ArticleSkeleton immediate={coldStart} />
+      </article>
     )
   }
 
   if (!content) {
     return (
-      <div className="fk-hatch">
+      <div className="fk-hatch fk-fade">
         <div className="fk-hatch-panel">
           <p>Pick a story to read.</p>
           <span className="fk-keys" aria-hidden="true">
@@ -128,20 +133,16 @@ export const ItemContent = ({
           href={content.url}
           target="_blank"
           rel="noopener noreferrer"
-          className="btn-text hit-target-y"
+          className="btn-text hit-target-y fk-fade"
         >
           View original
           <ExternalLink size={14} strokeWidth={1.5} aria-hidden="true" />
         </a>
       </ActionStrip>
-      <div
-        className="fk-scroll"
-        ref={(contentPane) => {
-          element = contentPane
-        }}
-      >
+      {/* Keyed, so each article starts at the top and plays its entrance */}
+      <div key={entryKey} className="fk-scroll">
         <div className="fk-article-body">
-          <div className="fk-article-col">
+          <div className={`fk-article-col ${quick ? '' : 'fk-rise'}`}>
             <header>
               <p className="fk-kicker">
                 {content.siteTitle && <span>{content.siteTitle}</span>}

@@ -37,6 +37,23 @@ export const categoriesClassName = (pageState: PageState): string => {
   }
 }
 
+// Which way the phone's incoming pane moves. 'none' is for changes the reader
+// didn't make inside the page: the first load, and the browser's own back and
+// forward, where a swipe already comes with the browser's animation.
+export type PaneMotion = 'forward' | 'back' | 'none'
+
+const PANE_DEPTH: Record<PageState, number> = {
+  categories: 0,
+  entries: 1,
+  opml: 1,
+  article: 2
+}
+
+export const getPaneMotion = (from: PageState, to: PageState): PaneMotion => {
+  const step = PANE_DEPTH[to] - PANE_DEPTH[from]
+  return step > 0 ? 'forward' : step < 0 ? 'back' : 'none'
+}
+
 export type LocationState =
   | {
       type: 'category'

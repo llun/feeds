@@ -86,6 +86,26 @@
   }
 }
 
+@keyframes fk-fade {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes fk-rise {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+}
+
+@keyframes fk-pane {
+  from {
+    opacity: 0;
+    transform: translateX(var(--from));
+  }
+}
+
 @keyframes busy-band {
   to {
     transform: translateX(200%);
@@ -543,10 +563,68 @@
     padding-bottom: env(safe-area-inset-bottom);
   }
 
-  /* The current or selected row, in the nav and the list */
+  /* ---- Changing item, category or site: what leaves is gone at once and
+     what arrives eases in, so nothing old shows under the new selection and
+     nothing waits for an animation. ---- */
+  .fk-fade {
+    animation: fk-fade 140ms var(--ease-standard) backwards;
+  }
+
+  .fk-rise {
+    animation: fk-rise 160ms var(--ease-standard) backwards;
+  }
+
+  /* A skeleton only appears when loading takes a moment */
+  .fk-late {
+    animation: fk-fade 120ms var(--ease-standard) 180ms backwards;
+  }
+
+  /* On a phone the whole pane moves in from the side instead. A pane that
+     comes back restarts its content's entrances too, so those only fade, and
+     do nothing when the browser moved it. */
+  @media (max-width: 720px) {
+    .fk-main {
+      overflow-x: clip;
+      background: var(--surface);
+    }
+
+    .fk-main[data-motion='forward'] > .fk-col {
+      --from: 24px;
+      animation: fk-pane 200ms var(--ease-standard) backwards;
+    }
+
+    .fk-main[data-motion='back'] > .fk-col {
+      --from: -24px;
+      animation: fk-pane 200ms var(--ease-standard) backwards;
+    }
+
+    .fk-rise {
+      animation-name: fk-fade;
+    }
+
+    .fk-main[data-motion='none'] :is(.fk-fade, .fk-rise) {
+      animation: none;
+    }
+  }
+
+  /* Off, not just shortened: even the shortest one starts with an empty frame */
+  @media (prefers-reduced-motion: reduce) {
+    .fk-fade,
+    .fk-rise,
+    .fk-main[data-motion] > .fk-col {
+      animation: none;
+    }
+  }
+
+  /* The current or selected row, in the nav and the list. The highlight is
+     there at once, and fades on the row that was left. */
   .fk-current {
     background: var(--accent-soft);
     box-shadow: inset 2px 0 0 var(--accent);
+  }
+
+  .fk-current.fk-current {
+    transition-duration: 0s;
   }
 
   /* ---- Sidebar: kit menu rows ---- */
@@ -570,7 +648,29 @@
     font-weight: 400;
     color: var(--text-primary);
     text-align: left;
-    transition: background-color 0.1s;
+    transition: background-color 150ms var(--ease-standard);
+  }
+
+  .fk-sites {
+    display: grid;
+    grid-template-rows: 0fr;
+    visibility: hidden;
+    opacity: 0;
+    transition:
+      grid-template-rows 160ms var(--ease-standard),
+      opacity 120ms var(--ease-standard),
+      visibility 160ms;
+  }
+
+  .fk-sites.is-open {
+    grid-template-rows: 1fr;
+    visibility: visible;
+    opacity: 1;
+  }
+
+  .fk-sites > ul {
+    min-height: 0;
+    overflow: hidden;
   }
 
   .fk-nav-row:not(.fk-current):hover {
@@ -663,7 +763,7 @@
     min-height: 64px;
     padding: 12px 16px;
     border-bottom: 1px solid var(--grid);
-    transition: background-color 0.1s;
+    transition: background-color 150ms var(--ease-standard);
   }
 
   .fk-row:not(.fk-current):hover {
