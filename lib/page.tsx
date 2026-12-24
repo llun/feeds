@@ -13,6 +13,7 @@ import { usePathname } from 'next/navigation'
 
 import { ItemList } from './components/ItemList'
 import { ItemContent } from './components/ItemContent'
+import { slidePaneIn } from './components/entrance'
 import { CategoryList } from '../lib/components/CategoryList'
 import { BackBand } from '../lib/components/BackButton'
 import { OpmlView } from '../lib/components/OpmlView'
@@ -28,7 +29,6 @@ import { BuildWatcher, DataRefresher, RefreshState } from './freshness'
 import {
   EntryProblem,
   PageState,
-  PaneMotion,
   getArticleView,
   articleClassName,
   categoriesClassName,
@@ -36,7 +36,7 @@ import {
   findSiteTitle,
   getHydrationView,
   getInitialPageState,
-  getPaneMotion,
+  getPaneDirection,
   isArticlePaneHidden,
   LocationState,
   shouldMountOpml,
@@ -88,7 +88,6 @@ export const Page: FC<PageProps> = ({ version, buildTime, initialPath }) => {
   const [pageState, setPageState] = useState<PageState>(() =>
     getInitialPageState(initialLocation)
   )
-  const [paneMotion, setPaneMotion] = useState<PaneMotion>('none')
   const [categories, setCategories] = useState<Category[]>([])
   const [initialOpml, setInitialOpml] = useState<string | undefined>()
   const [listTitle, setListTitle] = useState<string>('')
@@ -108,6 +107,11 @@ export const Page: FC<PageProps> = ({ version, buildTime, initialPath }) => {
   const [loadFailed, setLoadFailed] = useState(false)
   // The first load shows its skeletons at once; later ones wait a moment
   const [warm, setWarm] = useState(false)
+  // The last move was the browser's back or forward, not the reader's own
+  const [browserMoved, setBrowserMoved] = useState(false)
+  const mainRef = useRef<HTMLElement>(null)
+  // The pane the reader asked for, until it is on screen
+  const askedPaneRef = useRef<PageState | null>(null)
   // The article picked in a burst of key presses, which appears at once
   const [quickEntryKey, setQuickEntryKey] = useState<string | null>(null)
   // Bumped by "Try again" to run the loads again
@@ -124,12 +128,12 @@ export const Page: FC<PageProps> = ({ version, buildTime, initialPath }) => {
     location: initialLocation
   })
 
-  // For the reader's own moves between panes. What follows from the URL (back,
-  // forward, a deep link) goes through setPageState and has no motion.
-  const openPane = (next: PageState) => {
-    if (next === pageState) return
-    setPaneMotion(getPaneMotion(pageState, next))
-    setPageState(next)
+  // For the reader's own moves, which a phone animates. What follows from the
+  // URL goes through setPageState and has no motion.
+  const openPane = (pane: PageState) => {
+    askedPaneRef.current = pane
+    setBrowserMoved(false)
+    setPageState(pane)
   }
 
   const applyFeedSet = (feedSet: FeedSet) => {
@@ -216,7 +220,8 @@ export const Page: FC<PageProps> = ({ version, buildTime, initialPath }) => {
   useEffect(() => {
     const historyPopHandler = (event: PopStateEvent) => {
       navSourceRef.current = 'popstate'
-      setPaneMotion('none')
+      askedPaneRef.current = null
+      setBrowserMoved(true)
       dispatch(updatePath(window.location.pathname))
     }
     window.addEventListener('popstate', historyPopHandler)
@@ -347,6 +352,15 @@ export const Page: FC<PageProps> = ({ version, buildTime, initialPath }) => {
     loadFailed
   )
   const viewPageState = view.pageState
+  const lastPaneRef = useRef(viewPageState)
+  useLayoutEffect(() => {
+    const lastPane = lastPaneRef.current
+    lastPaneRef.current = viewPageState
+    const asked = askedPaneRef.current === viewPageState
+    askedPaneRef.current = null
+    if (!asked || lastPane === viewPageState || !mainRef.current) return
+    slidePaneIn(mainRef.current, getPaneDirection(lastPane, viewPageState))
+  }, [viewPageState])
   const isOpml = viewLocation?.type === 'opml'
   const isLoading = status === 'loading'
   const showOpml = shouldMountOpml(isOpml, isLoading)
@@ -389,10 +403,11 @@ export const Page: FC<PageProps> = ({ version, buildTime, initialPath }) => {
         onDismiss={() => refresher.dismiss()}
       />
       <main
+        ref={mainRef}
         className="fk-main"
         id="main-content"
         tabIndex={-1}
-        data-motion={paneMotion}
+        data-entrance={!warm ? 'off' : browserMoved ? 'off-phone' : undefined}
       >
         <div
           className={`fk-col fk-col-nav ${categoriesClassName(viewPageState)}`}
@@ -471,6 +486,7 @@ export const Page: FC<PageProps> = ({ version, buildTime, initialPath }) => {
                   title={listTitle}
                   selectBack={() => openPane('categories')}
                   selectSite={(site: string) => {
+                    openPane('entries')
                     dispatch(updatePath(`/sites/${encodeURIComponent(site)}`))
                   }}
                   selectEntry={(

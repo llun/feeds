@@ -36,7 +36,8 @@ export const withContentCache = <T extends Storage>(
 
 // Loads the article after and the article before the open one, once the open
 // one is there: one at a time, so they never compete with it. This only warms
-// the cache, so a failure is left for the reader's own request to report.
+// the cache, so a failure is left for the reader's own request to report, and
+// one neighbour's failure doesn't cost the other.
 export const loadNeighbours = async (
   storage: Storage,
   entries: { key: string }[],
@@ -47,9 +48,11 @@ export const loadNeighbours = async (
   if (index < 0) return
   try {
     await storage.getContent(openKey)
-    for (const neighbour of [entries[index + 1], entries[index - 1]]) {
-      if (!isCurrent()) return
-      if (neighbour) await storage.getContent(neighbour.key)
-    }
-  } catch {}
+  } catch {
+    return
+  }
+  for (const neighbour of [entries[index + 1], entries[index - 1]]) {
+    if (!isCurrent()) return
+    if (neighbour) await storage.getContent(neighbour.key).catch(() => {})
+  }
 }

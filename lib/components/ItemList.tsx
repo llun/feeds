@@ -13,6 +13,7 @@ import type { RecoveryResult } from '../freshness'
 import { BackBand } from './BackButton'
 import { Button } from './Button'
 import { ListSkeleton } from './Skeleton'
+import { fadeIn } from './entrance'
 
 // A pick this soon after the last one is part of a burst (a held or quickly
 // tapped key), where an entrance on every article would only slow things down
@@ -55,8 +56,9 @@ export const ItemList = ({
     'loaded' | 'loading' | 'error' | 'unreachable'
   >('loading')
   const [attempt, setAttempt] = useState(0)
-  const [currentCategoryOrSite, setCurrentCategoryOrSite] = useState<string>(
-    () => getListKey(locationState)
+  // The list pageState and entries belong to
+  const [loadedListKey, setLoadedListKey] = useState<string>(() =>
+    getListKey(locationState)
   )
   const [entries, setEntries] = useState<SiteEntry[]>([])
   const [totalEntry, setTotalEntry] = useState<number>(0)
@@ -65,7 +67,6 @@ export const ItemList = ({
   )
   const [page, setPage] = useState<number>(0)
 
-  const itemsRef = useRef<HTMLUListElement>(null)
   const nextBatchEntry = useRef<HTMLLIElement>(null)
   // Bumped whenever the list changes, so a page request that started for an
   // earlier list can tell its answer is stale and drop it.
@@ -175,9 +176,8 @@ export const ItemList = ({
   // The list follows the URL's parent (category or site), including when an
   // entry URL from another list is reached through back/forward.
   const listKey = getListKey(locationState)
-  useEffect(() => {
-    setCurrentCategoryOrSite(listKey)
-  }, [listKey])
+  // Never the previous list under the new title, not even for a frame
+  const listState = loadedListKey === listKey ? pageState : 'loading'
 
   // The selected row follows the URL, so deep links and back/forward show
   // the open article's row as selected.
@@ -190,7 +190,7 @@ export const ItemList = ({
     let cancelled = false
     generation.current += 1
     loadingMore.current = false
-    // Never leave the previous list under the new title
+    setLoadedListKey(listKey)
     setPageState('loading')
     setEntries([])
     ;(async (element: HTMLElement) => {
@@ -217,7 +217,7 @@ export const ItemList = ({
       cancelled = true
       generation.current += 1
     }
-  }, [currentCategoryOrSite, element, dataVersion, attempt])
+  }, [listKey, element, dataVersion, attempt])
 
   useEffect(() => {
     if (!selectedEntryHash || pageState !== 'loaded') return
@@ -319,7 +319,7 @@ export const ItemList = ({
       <BackBand onClickBack={selectBack} label="Categories" />
       <ListHead
         title={title}
-        count={pageState === 'loaded' ? totalEntry : null}
+        count={listState === 'loaded' ? totalEntry : null}
       />
 
       <div
@@ -328,9 +328,9 @@ export const ItemList = ({
           element = section
         }}
       >
-        {pageState === 'loading' ? (
+        {listState === 'loading' ? (
           <ListSkeleton immediate={coldStart} />
-        ) : pageState === 'unreachable' ? (
+        ) : listState === 'unreachable' ? (
           <div className="fk-empty" role="status">
             <p>
               Couldn&apos;t load items. Check your connection and try again.
@@ -343,8 +343,8 @@ export const ItemList = ({
               Try again
             </Button>
           </div>
-        ) : pageState === 'loaded' && entries.length > 0 ? (
-          <ul ref={itemsRef} role="list" className="fk-fade">
+        ) : listState === 'loaded' && entries.length > 0 ? (
+          <ul ref={fadeIn} role="list">
             {entries.map((entry, index) => {
               const selected = entry.key === selectedEntryHash
               const time = entry.timestamp * 1000
@@ -403,7 +403,7 @@ export const ItemList = ({
         ) : (
           <div className="fk-empty" role="status">
             <p>
-              {pageState === 'error'
+              {listState === 'error'
                 ? errorMessage
                 : 'No items to display. Pick a category or site from the left.'}
             </p>
@@ -441,7 +441,7 @@ export const ListHead = ({
         </span>
       )}
       {count != null && (
-        <span className="fk-count fk-fade">
+        <span className="fk-count" ref={fadeIn}>
           {count}
           <span className="sr-only"> items</span>
         </span>

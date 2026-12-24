@@ -53,20 +53,25 @@ test('#withContentCache asks again for an article that failed or was missing', a
   t.is(load.callCount, 3)
 })
 
-test('#loadNeighbours loads the next and previous articles after the open one', async (t) => {
-  const { storage, loadedKeys } = createCachedStorage(async (key) =>
-    content(key)
-  )
+test('#loadNeighbours loads the next, then the previous article, after the open one', async (t) => {
   const entries = ['a', 'b', 'c', 'd'].map((key) => ({ key }))
+  const loadAround = async (openKey: string) => {
+    let loading = 0
+    const { storage, loadedKeys } = createCachedStorage(async (key) => {
+      t.is(++loading, 1, 'one request at a time')
+      await new Promise((resolve) => setImmediate(resolve))
+      loading--
+      return content(key)
+    })
+    await loadNeighbours(storage, entries, openKey, () => true)
+    return loadedKeys()
+  }
 
-  await loadNeighbours(storage, entries, 'b', () => true)
-  t.deepEqual(loadedKeys(), ['b', 'c', 'a'])
-
-  // The ends of the list have one neighbour, and a deep link can open an
-  // article the list has not loaded
-  await loadNeighbours(storage, entries, 'd', () => true)
-  await loadNeighbours(storage, entries, 'elsewhere', () => true)
-  t.deepEqual(loadedKeys(), ['b', 'c', 'a', 'd'])
+  t.deepEqual(await loadAround('b'), ['b', 'c', 'a'])
+  t.deepEqual(await loadAround('a'), ['a', 'b'])
+  t.deepEqual(await loadAround('d'), ['d', 'c'])
+  // A deep link can open an article the list has not loaded
+  t.deepEqual(await loadAround('elsewhere'), [])
 })
 
 test('#loadNeighbours stops when the reader moved on, and swallows failures', async (t) => {
@@ -88,4 +93,11 @@ test('#loadNeighbours stops when the reader moved on, and swallows failures', as
     loadNeighbours(offline.storage, entries, 'b', () => true)
   )
   t.deepEqual(offline.loadedKeys(), ['b'])
+
+  const nextIsGone = createCachedStorage(async (key) => {
+    if (key === 'c') throw new Error('not found')
+    return content(key)
+  })
+  await loadNeighbours(nextIsGone.storage, entries, 'b', () => true)
+  t.deepEqual(nextIsGone.loadedKeys(), ['b', 'c', 'a'])
 })
