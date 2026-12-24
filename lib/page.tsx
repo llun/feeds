@@ -450,10 +450,7 @@ export const Page: FC<PageProps> = ({ version, buildTime, initialPath }) => {
               <OpmlView
                 initialOpml={initialOpml}
                 categories={categories}
-                onBack={() => {
-                  openPane('categories')
-                  dispatch(updatePath('/sites/all'))
-                }}
+                onBack={showReader}
               />
             ) : (
               <ListShell

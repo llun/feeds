@@ -40,7 +40,7 @@ export const categoriesClassName = (pageState: PageState): string => {
 const PANE_DEPTH: Record<PageState, number> = {
   categories: 0,
   entries: 1,
-  opml: 1,
+  opml: 2,
   article: 2
 }
 
