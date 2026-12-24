@@ -71,8 +71,8 @@ export const ItemContent = ({
 }: ItemContentProps) => {
   const basePath = process.env.NEXT_PUBLIC_BASE_PATH || ''
 
-  // Every state is the same <article> with the same strip, so the strip stays
-  // still while what is under it changes
+  // Every state of an entry is the same <article>, so Back stays still while
+  // what is around it changes
   if (!content && problem) {
     return (
       <article className="fk-pane">

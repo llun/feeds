@@ -110,7 +110,7 @@ export const Page: FC<PageProps> = ({ version, buildTime, initialPath }) => {
   // The last move was the browser's back or forward, not the reader's own
   const [browserMoved, setBrowserMoved] = useState(false)
   const mainRef = useRef<HTMLElement>(null)
-  // The pane the reader asked for, until it is on screen
+  // The pane the reader last asked for, which slides in if it is a new one
   const askedPaneRef = useRef<PageState | null>(null)
   // The article picked in a burst of key presses, which appears at once
   const [quickEntryKey, setQuickEntryKey] = useState<string | null>(null)
@@ -222,6 +222,7 @@ export const Page: FC<PageProps> = ({ version, buildTime, initialPath }) => {
       navSourceRef.current = 'popstate'
       askedPaneRef.current = null
       setBrowserMoved(true)
+      setQuickEntryKey(null)
       dispatch(updatePath(window.location.pathname))
     }
     window.addEventListener('popstate', historyPopHandler)
