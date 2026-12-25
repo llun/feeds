@@ -106,3 +106,18 @@ test('#CategoryList gracefully handles missing manifest', (t) => {
   t.true(html.includes('Technology'))
   t.true(html.includes('EmptyCategory'))
 })
+
+test('#CategoryList ends with the status note, and leaves no gap without one', (t) => {
+  const render = (status?: string) =>
+    renderToStaticMarkup(
+      <CategoryList categories={CATEGORIES} totalEntries={5} status={status} />
+    )
+
+  const html = render('updated 2 hours ago · v5.1.1')
+  t.true(
+    html.indexOf('updated 2 hours ago · v5.1.1') > html.indexOf('Edit OPML')
+  )
+  // What statusText gives when the build time and version are both unknown
+  t.is(render(''), render(undefined))
+  t.false(render('').includes('fk-nav-status'))
+})

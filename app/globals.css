@@ -629,6 +629,16 @@
     padding-left: 32px;
   }
 
+  /* Phones only, where the top bar hides its own. Lines up with the section
+     headings and the rows' icons. */
+  .fk-nav-status {
+    display: none;
+    margin: 0;
+    padding: 6px 8px 0;
+    font-size: 12px;
+    color: var(--text-muted);
+  }
+
   .fk-nav-row svg.fk-nav-icon {
     flex: none;
     color: var(--text-muted);
@@ -1814,6 +1824,9 @@
     }
     .fk-topbar-status {
       display: none;
+    }
+    .fk-nav-status {
+      display: block;
     }
     .fk-topbar .fk-theme {
       margin-left: auto;
