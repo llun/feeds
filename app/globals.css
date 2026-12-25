@@ -629,12 +629,12 @@
     padding-left: 32px;
   }
 
-  /* Phones only, where the top bar hides its own. Lines up with the rows'
-     text, past their icon. */
+  /* Phones only, where the top bar hides its own. Lines up with the section
+     headings and the rows' icons. */
   .fk-nav-status {
     display: none;
     margin: 0;
-    padding: 6px 8px 0 32px;
+    padding: 6px 8px 0;
     font-size: 12px;
     color: var(--text-muted);
   }
