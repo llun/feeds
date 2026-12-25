@@ -15,6 +15,9 @@ interface CategoryListProps {
   failed?: boolean
   retry?: () => void
   feedManifest?: FeedManifestMap | null
+  // The top bar's status note, repeated here on a phone, where the bar has no
+  // room for it
+  status?: string
   selectCategory?: (category: string) => void
   selectSite?: (siteKey: string, siteTitle: string) => void
   selectOpml?: () => void
@@ -52,6 +55,7 @@ export const CategoryList = ({
   failed,
   retry,
   feedManifest,
+  status,
   selectCategory,
   selectSite,
   selectOpml
@@ -173,6 +177,7 @@ export const CategoryList = ({
           <NavIcon Icon={Settings} />
           <span className="min-w-0 flex-1 truncate">Edit OPML</span>
         </button>
+        {status && <p className="fk-nav-status">{status}</p>}
       </div>
     </nav>
   )

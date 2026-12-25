@@ -20,7 +20,7 @@ import { OpmlView } from '../lib/components/OpmlView'
 import { Button } from '../lib/components/Button'
 import { ListSkeleton } from '../lib/components/Skeleton'
 import { RefreshNotice } from '../lib/components/RefreshNotice'
-import { TopBar } from '../lib/components/TopBar'
+import { TopBar, statusText } from '../lib/components/TopBar'
 import { ListHead } from '../lib/components/ItemList'
 import { createStorage, openStorage, setStorage } from '../lib/storage'
 import { Category, Content, Storage } from '../lib/storage/types'
@@ -421,6 +421,7 @@ export const Page: FC<PageProps> = ({ version, buildTime, initialPath }) => {
             failed={loadFailed}
             retry={retryLoad}
             feedManifest={feedManifest}
+            status={statusText(isLoading ? null : dataVersion, version)}
             selectCategory={(category: string) => {
               setListTitle(category)
               // The reducer bails out on a same-path dispatch, so
