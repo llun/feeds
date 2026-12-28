@@ -3027,7 +3027,7 @@ __metadata:
     ava: "npm:^8.6.0"
     date-fns: "npm:^4.4.0"
     history: "npm:^5.3.0"
-    html-react-parser: "npm:^6.1.12"
+    html-react-parser: "npm:^6.1.14"
     knex: "npm:^3.3.0"
     lucide-react: "npm:^1.94.0"
     next: "npm:^16.5.1"
@@ -3296,13 +3296,13 @@ __metadata:
   languageName: node
   linkType: hard
 
-"html-react-parser@npm:^6.1.12":
-  version: 6.1.12
-  resolution: "html-react-parser@npm:6.1.12"
+"html-react-parser@npm:^6.1.14":
+  version: 6.1.14
+  resolution: "html-react-parser@npm:6.1.14"
   dependencies:
     domhandler: "npm:6.0.1"
     html-dom-parser: "npm:8.1.0"
-    react-property: "npm:2.0.2"
+    react-property: "npm:2.1.1"
     style-to-js: "npm:2.0.2"
   peerDependencies:
     "@types/react": 0.14 || 15 || 16 || 17 || 18 || 19
@@ -3310,7 +3310,7 @@ __metadata:
   peerDependenciesMeta:
     "@types/react":
       optional: true
-  checksum: 10c0/8532225d3df76e4574d1a914918289ed4eebc514d2fdde5ff980f2a2597e651c4061b0cf7775341d345b800fc1e4898512b270b5d8a08f1bac91f2bbd5a5f898
+  checksum: 10c0/a5849facbfe2cd6ccc904f476d334c3b53b77a73795754fe5bed05dff20bbe95ff35bf5f6ba9bf595df118644c6bbb198f5399f650a86184bb50ecf50e7da1cf
   languageName: node
   linkType: hard
 
@@ -4666,10 +4666,10 @@ __metadata:
   languageName: node
   linkType: hard
 
-"react-property@npm:2.0.2":
-  version: 2.0.2
-  resolution: "react-property@npm:2.0.2"
-  checksum: 10c0/27a3dfa68d29d45fc3582552715203291d26c6f1b228fdb6775e7ca19b10753141dbe98a0aa3a4da745b39fcd7427dc2d623055e63742062231ee18692a6f0fa
+"react-property@npm:2.1.1":
+  version: 2.1.1
+  resolution: "react-property@npm:2.1.1"
+  checksum: 10c0/98c0bda17b742007b679b05245701be70a7ab45fb38ed9517fcddbd8816e96a7e50175dae18e6a4ceefe1bfafb1bc47603a70008467339e47564043a936c6207
   languageName: node
   linkType: hard
 
