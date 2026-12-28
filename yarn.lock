@@ -2022,9 +2022,9 @@ __metadata:
   languageName: node
   linkType: hard
 
-"ava@npm:^8.6.0":
-  version: 8.6.0
-  resolution: "ava@npm:8.6.0"
+"ava@npm:^8.6.1":
+  version: 8.6.1
+  resolution: "ava@npm:8.6.1"
   dependencies:
     "@vercel/nft": "npm:^1.11.0"
     acorn: "npm:^8.19.0"
@@ -2073,7 +2073,7 @@ __metadata:
       optional: true
   bin:
     ava: ./entrypoints/cli.js
-  checksum: 10c0/1faed8b8fede0d62010240f8f26e8cca140caef410f831a4cd5c1d80552906a89ad0f6c363149c00c483b00d5d001d43c38b8f9da71ced928aeb30ea06b456b6
+  checksum: 10c0/ccc42ae9d843b90335363ade61d340a83ae99eaa2f0295cecef293c2853512b4ec098efd5c54cf4621ba4bb3744b03309e229d38701f42c89ac8cac226f865c4
   languageName: node
   linkType: hard
 
@@ -3024,7 +3024,7 @@ __metadata:
     "@types/xml2js": "npm:^0.4.14"
     "@vscode/sqlite3": "npm:^5.1.14-vscode"
     autoprefixer: "npm:^10.7.1"
-    ava: "npm:^8.6.0"
+    ava: "npm:^8.6.1"
     date-fns: "npm:^4.4.0"
     history: "npm:^5.3.0"
     html-react-parser: "npm:^6.1.14"
